@@ -49,7 +49,7 @@
     <g class="icon-box">
       <rect x="16" y="18" width="48" height="48" rx="10" fill="#1B0E10" stroke="#2E1A1C" stroke-width="1.2"/>
       <rect x="54" y="22" width="5" height="5" rx="1.2" fill="#E1141A"/>
-      <g transform="translate(28.00, 30.00) scale(1.0000)" fill="none" stroke="#FBF3EC" color="#FBF3EC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></g>
+      <g transform="translate(28.00, 30.00) scale(1.0000)" fill="none" stroke="#FBF3EC" color="#FBF3EC" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></g>
     </g>
     <g class="lbl-in">
       <text x="78" y="39" font-size="16" font-weight="700" fill="#FBF3EC">Email</text>

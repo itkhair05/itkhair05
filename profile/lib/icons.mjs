@@ -24,7 +24,6 @@ const SLUG_OVERRIDES = {
   typescript: 'typescript',
   javascript: 'javascript',
   react: 'react',
-  mysql: 'mysql',
   mongodb: 'mongodb',
   postgresql: 'postgresql',
   sqlite: 'sqlite',
@@ -37,6 +36,26 @@ const SLUG_OVERRIDES = {
   claude: 'claude',
   opencode: 'opencode',
 };
+
+// Extract only the recognizable dolphin silhouette + eye from simple-icons' siMysql
+// (omitting the "MySQL" wordmark subpaths) and scale it cleanly to fill a 24x24 box.
+function buildMysqlDolphinPath() {
+  const mysql = bySlug.get('mysql');
+  if (!mysql || !mysql.path) return null;
+  const parts = mysql.path.match(/[Mm][^Mm]*/g);
+  if (!parts || parts.length < 8) return null;
+  const num = '(-?(?:\\d+\\.?\\d*|\\.\\d+))';
+  const moveRe = new RegExp(`^([Mm])\\s*${num}[,\\s]*${num}`);
+  const p5 = parts[5].match(moveRe);
+  const p6 = parts[6].match(moveRe);
+  const p7 = parts[7].match(moveRe);
+  if (!p5 || !p6 || !p7) return null;
+  const absX = +(Number(p5[2]) + Number(p6[2]) + Number(p7[2])).toFixed(3);
+  const absY = +(Number(p5[3]) + Number(p6[3]) + Number(p7[3])).toFixed(3);
+  return parts[0] + `M${absX} ${absY}` + parts[7].slice(p7[0].length);
+}
+
+const MYSQL_DOLPHIN_PATH = buildMysqlDolphinPath();
 
 // Clean 24x24 vector line icons for brands absent from simple-icons (plus generic fallback)
 const CUSTOM_LINE_ICONS = {
@@ -100,15 +119,30 @@ const CUSTOM_LINE_ICONS = {
  */
 export function renderIconSvg(name, x, y, size, color) {
   const key = String(name || '').trim().toLowerCase();
-  const slug = SLUG_OVERRIDES[key] || key.replace(/[^a-z0-9]/g, '');
-
-  const icon = bySlug.get(slug) || byTitle.get(key);
   const scale = size / 24;
+
+  // MySQL: render only the recognizable simple-icons dolphin scaled up cleanly into the 24x24 box
+  if (key === 'mysql' && MYSQL_DOLPHIN_PATH) {
+    // Dolphin bbox inside siMysql's 24x24 viewBox is x:[14.1..23.9], y:[3.8..13.4] (center 19.0, 8.6; size 9.8x9.6)
+    const innerScale = 2.18;
+    const tx = 12 - 19.0 * innerScale;
+    const ty = 12 - 8.6 * innerScale;
+    return `<g transform="translate(${x.toFixed(2)}, ${y.toFixed(2)}) scale(${scale.toFixed(4)})"><g transform="translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${innerScale})"><path d="${MYSQL_DOLPHIN_PATH}" fill="${color}" stroke="${color}" stroke-width="0.16" stroke-linejoin="round"/></g></g>`;
+  }
+
+  // Prefer explicit custom icons (e.g. Java, LinkedIn, Email, Codex, Antigravity)
+  if (CUSTOM_LINE_ICONS[key]) {
+    const custom = CUSTOM_LINE_ICONS[key];
+    return `<g transform="translate(${x.toFixed(2)}, ${y.toFixed(2)}) scale(${scale.toFixed(4)})" fill="none" stroke="${color}" color="${color}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${custom.elements}</g>`;
+  }
+
+  const slug = SLUG_OVERRIDES[key] || key.replace(/[^a-z0-9]/g, '');
+  const icon = bySlug.get(slug) || byTitle.get(key);
 
   if (icon && icon.path) {
     return `<g transform="translate(${x.toFixed(2)}, ${y.toFixed(2)}) scale(${scale.toFixed(4)})"><path d="${icon.path}" fill="${color}"/></g>`;
   }
 
-  const custom = CUSTOM_LINE_ICONS[key] || CUSTOM_LINE_ICONS.default;
-  return `<g transform="translate(${x.toFixed(2)}, ${y.toFixed(2)}) scale(${scale.toFixed(4)})" fill="none" stroke="${color}" color="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${custom.elements}</g>`;
+  const fallback = CUSTOM_LINE_ICONS.default;
+  return `<g transform="translate(${x.toFixed(2)}, ${y.toFixed(2)}) scale(${scale.toFixed(4)})" fill="none" stroke="${color}" color="${color}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${fallback.elements}</g>`;
 }
