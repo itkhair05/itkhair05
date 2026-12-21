@@ -1,0 +1,140 @@
+{
+  "username": "itkhair05",
+  "name": "The Khai",
+  "role": "Backend Developer building reliable & scalable systems",
+  "location": "Ho Chi Minh City, Viet Nam",
+  "avatar": "profile/avatar.jpg",
+  "avatarCrop": {
+    "centerX": 0.515,
+    "centerY": 0.378,
+    "size": 0.34
+  },
+  "about": [
+    {
+      "message": "feat: building scalable backend systems with Java Spring Boot and Go",
+      "date": "today"
+    },
+    {
+      "message": "chore: exploring Docker, microservices and cloud deployment",
+      "date": "this week"
+    },
+    {
+      "message": "feat: shipped Spa Booking, Jobtrack and Shareloop platforms",
+      "date": "last month"
+    },
+    {
+      "message": "init: started coding journey",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    "Java",
+    "Spring",
+    "Go",
+    "PHP",
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "MySQL",
+    "PostgreSQL",
+    "SQLite",
+    "Docker",
+    "Git",
+    "GitHub",
+    "Postman",
+    "Cloudflare"
+  ],
+  "projects": [
+    {
+      "name": "Shareloop",
+      "url": "https://github.com/itkhair05/Shareloop",
+      "description": "A full-stack community platform for free item sharing, second-hand trading, and wanted-item requests",
+      "language": "Java",
+      "tags": [
+        "backend",
+        "api",
+        "web-app"
+      ]
+    },
+    {
+      "name": "Spa-Booking-System",
+      "url": "https://github.com/itkhair05/Spa-Booking-System",
+      "description": "Production-ready spa booking system with VNPay payment integration, email notifications, and multi-role access control",
+      "language": "Java",
+      "tags": [
+        "booking",
+        "spring-boot",
+        "mysql"
+      ]
+    },
+    {
+      "name": "Jobtrack-System",
+      "url": "https://github.com/itkhair05/Jobtrack-System",
+      "description": "A comprehensive job tracking system designed to help users manage job applications, track interview statuses, and organize career opportunities efficiently",
+      "language": "Java",
+      "tags": [
+        "backend",
+        "tracking",
+        "rest-api"
+      ]
+    },
+    {
+      "name": "IT-Support",
+      "url": "https://github.com/itkhair05/IT-Support",
+      "description": "Internal IT HelpDesk system: ticket management with SLA, realtime chat, asset tracking & real server-side RBAC. Built with Go, React, SQLite & WebSocket",
+      "language": "Go",
+      "tags": [
+        "helpdesk",
+        "tickets",
+        "mysql"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/duongthekhai.profile"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/itkhair05"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/duongthekhai-work"
+    },
+    {
+      "name": "Email",
+      "url": "mailto:duongthekhai.dev@gmail.com"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ]
+    }
+  }
+}
