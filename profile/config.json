@@ -11,19 +11,19 @@
   },
   "about": [
     {
-      "message": "feat: building scalable backend systems with Java Spring Boot and Go",
-      "date": "today"
+      "message": "feat: turning coffee and specs into resilient backend systems",
+      "date": "now"
     },
     {
-      "message": "chore: exploring Docker, microservices and cloud deployment",
+      "message": "refactor: leveling up with AI agents for faster shipping",
       "date": "this week"
     },
     {
-      "message": "feat: shipped Spa Booking, Jobtrack and Shareloop platforms",
-      "date": "last month"
+      "message": "feat: shipped Shareloop, Spa Booking, Jobtrack & IT HelpDesk",
+      "date": "recently"
     },
     {
-      "message": "init: started coding journey",
+      "message": "init: git commit -m \"hello world, let's build something real\"",
       "date": "2024"
     }
   ],
@@ -44,6 +44,12 @@
     "GitHub",
     "Postman",
     "Cloudflare"
+  ],
+  "aiTools": [
+    "Claude",
+    "Codex",
+    "Antigravity",
+    "OpenCode"
   ],
   "projects": [
     {
@@ -87,14 +93,15 @@
       "tags": [
         "helpdesk",
         "tickets",
-        "mysql"
+        "sqlite"
       ]
     }
   ],
   "links": [
     {
       "name": "Facebook",
-      "url": "https://www.facebook.com/duongthekhai.profile"
+      "url": "https://www.facebook.com/duongthekhai.profile",
+      "handle": "duongthekhai"
     },
     {
       "name": "GitHub",

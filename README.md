@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/ai-workflow-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/ai-workflow-light.svg" /><img alt="AI Workflow: Claude, Codex, Antigravity, OpenCode" src="profile/cards/ai-workflow-light.svg" width="100%" /></picture>
+</p>
+
+<p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" /><img alt="GitHub statistics for itkhair05" src="profile/cards/stats-light.svg" width="49%" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" /><img alt="Top programming languages for itkhair05" src="profile/cards/languages-light.svg" width="49%" /></picture>
 </p>
 

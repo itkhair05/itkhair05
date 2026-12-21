@@ -34,6 +34,8 @@ const SLUG_OVERRIDES = {
   postman: 'postman',
   cloudflare: 'cloudflare',
   facebook: 'facebook',
+  claude: 'claude',
+  opencode: 'opencode',
 };
 
 // Clean 24x24 vector line icons for brands absent from simple-icons (plus generic fallback)
@@ -63,6 +65,23 @@ const CUSTOM_LINE_ICONS = {
     elements: [
       '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/>',
       '<path d="M3.5 6.5L12 13l8.5-6.5"/>',
+    ].join(''),
+  },
+  codex: {
+    kind: 'stroke',
+    elements: [
+      '<polygon points="12,2.5 20.2,7.25 20.2,16.75 12,21.5 3.8,16.75 3.8,7.25"/>',
+      '<path d="M9.5 9.5L7 12l2.5 2.5"/>',
+      '<path d="M14.5 9.5L17 12l-2.5 2.5"/>',
+      '<path d="M12.8 8.8l-1.6 6.4"/>',
+    ].join(''),
+  },
+  antigravity: {
+    kind: 'stroke',
+    elements: [
+      '<path d="M12 3.5L19.5 19.5H15.6L12 11.6L8.4 19.5H4.5L12 3.5Z"/>',
+      '<path d="M5.5 15.8c4.2 1.8 8.8 1.8 13 0"/>',
+      '<rect x="10.7" y="16.4" width="2.6" height="2.6" rx="0.6" fill="currentColor" stroke="none"/>',
     ].join(''),
   },
   default: {

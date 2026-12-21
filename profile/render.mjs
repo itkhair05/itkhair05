@@ -661,7 +661,7 @@ async function renderStackCard(config, t) {
   const countLabel = `${items.length} technologies`;
   const body = `
     ${cardFrame(W, H, t)}
-    ${sectionHeader('// STACK', 41, 42, t, txt)}
+    ${sectionHeader('STACK', 41, 42, t, txt)}
     <text x="${W - 41}" y="42" text-anchor="end" font-size="13" font-weight="400" fill="${t.secondary}">${txt.reg(countLabel)}</text>
     ${tiles}
   `;
@@ -671,6 +671,112 @@ async function renderStackCard(config, t) {
     width: W,
     height: H,
     title: `Tech Stack — ${items.join(', ')}`,
+    fontCss,
+    styleCss,
+    body,
+  });
+}
+
+// ============================================================================
+// CARD 3B: AI WORKFLOW (4 balanced square tiles in one row, 1280px wide)
+// ============================================================================
+async function renderAiWorkflowCard(config, t) {
+  const W = FULL_W;
+  const items = (config.aiTools || []).map((item) =>
+    typeof item === 'string' ? { name: item } : item
+  );
+  const count = Math.max(1, items.length);
+  const sidePad = 41;
+  const innerW = W - sidePad * 2; // 1198px (aligns edge-to-edge with Stack)
+  const tileSize = count <= 4 ? 172 : Math.min(172, Math.floor((innerW - (count - 1) * 24) / count));
+  const gap = count > 1 ? (innerW - count * tileSize) / (count - 1) : 0;
+  const startX = count === 1 ? (W - tileSize) / 2 : sidePad;
+  const startY = 72;
+  const H = startY + tileSize + 34;
+
+  const txt = createTextTracker();
+  const dur = 12;
+
+  const tiles = items
+    .map((tool, idx) => {
+      const x = startX + idx * (tileSize + gap);
+      const y = startY;
+      const delay = (idx * 0.34).toFixed(2);
+      const dotColor = t.squares[1 + (idx % 4)];
+      const iconSize = Math.round(tileSize * 0.3); // ~52px on 172px tile
+      const iconSvg = renderIconSvg(
+        tool.name,
+        x + (tileSize - iconSize) / 2,
+        y + Math.round(tileSize * 0.22),
+        iconSize,
+        t.text
+      );
+
+      // Animated pixel-square connector chain between adjacent tiles
+      let connectors = '';
+      if (idx < count - 1 && gap >= 48) {
+        const dotCount = 5;
+        const dotSize = 9;
+        const dotGap = 11;
+        const chainW = dotCount * dotSize + (dotCount - 1) * dotGap;
+        const chainX0 = x + tileSize + (gap - chainW) / 2;
+        const chainY = y + tileSize / 2 - dotSize / 2;
+        connectors = Array.from({ length: dotCount }, (_, dIdx) => {
+          const cx = chainX0 + dIdx * (dotSize + dotGap);
+          const shade = t.squares[1 + (dIdx % 4)];
+          const cDelay = (idx * 0.34 + 0.14 + dIdx * 0.045).toFixed(3);
+          return `<rect class="ai-dot" x="${cx.toFixed(1)}" y="${chainY.toFixed(1)}" width="${dotSize}" height="${dotSize}" rx="2.2" fill="${shade}" style="animation-delay:${cDelay}s"/>`;
+        }).join('');
+      }
+
+      return `<g class="ai-tile" style="animation-delay:${delay}s">
+        <rect x="${x.toFixed(1)}" y="${y}" width="${tileSize}" height="${tileSize}" rx="14" fill="${t.tileBg}" stroke="${t.border}" stroke-width="1.2"/>
+        <rect x="${(x + tileSize - 18).toFixed(1)}" y="${y + 12}" width="7" height="7" rx="1.8" fill="${dotColor}"/>
+        ${iconSvg}
+        <text x="${(x + tileSize / 2).toFixed(1)}" y="${y + Math.round(tileSize * 0.78)}" text-anchor="middle" font-size="15" font-weight="700" fill="${t.text}">${txt.bld(tool.name)}</text>
+      </g>
+      ${connectors}`;
+    })
+    .join('\n');
+
+  const styleCss = `
+    .ai-tile {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: aiFlip ${dur}s ease-in-out infinite both;
+    }
+    @keyframes aiFlip {
+      0% { opacity: 0; transform: scaleX(0); }
+      5% { opacity: 1; transform: scaleX(1.04); }
+      8%, 83% { opacity: 1; transform: scaleX(1); }
+      90%, 100% { opacity: 0; transform: scaleX(0); }
+    }
+    .ai-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: aiDotPop ${dur}s ease-out infinite both;
+    }
+    @keyframes aiDotPop {
+      0% { opacity: 0; transform: scale(0.2); }
+      4% { opacity: 1; transform: scale(1.2); }
+      7%, 83% { opacity: 1; transform: scale(1); }
+      90%, 100% { opacity: 0; transform: scale(0.2); }
+    }
+  `;
+
+  const countLabel = `${items.length} AI agents & tools`;
+  const body = `
+    ${cardFrame(W, H, t)}
+    ${sectionHeader('AI WORKFLOW', 41, 42, t, txt)}
+    <text x="${W - 41}" y="42" text-anchor="end" font-size="13" font-weight="400" fill="${t.secondary}">${txt.reg(countLabel)}</text>
+    ${tiles}
+  `;
+
+  const fontCss = await buildFontFaceCss(txt.usage());
+  return wrapSvg({
+    width: W,
+    height: H,
+    title: `AI Workflow — ${items.map((i) => i.name).join(', ')}`,
     fontCss,
     styleCss,
     body,
@@ -780,7 +886,7 @@ async function renderStatsCard(config, data, t) {
 
   const body = `
     ${cardFrame(W, H, t)}
-    ${sectionHeader('// STATS', 32, 40, t, txt)}
+    ${sectionHeader('STATS', 32, 40, t, txt)}
     ${topRight}
     <line x1="32" y1="58" x2="${W - 32}" y2="58" stroke="${t.border}" stroke-width="1"/>
     ${towersSvg}
@@ -921,7 +1027,7 @@ async function renderLanguagesCard(config, data, t) {
 
   const body = `
     ${cardFrame(W, H, t)}
-    ${sectionHeader('// LANGUAGES', 32, 40, t, txt)}
+    ${sectionHeader('LANGUAGES', 32, 40, t, txt)}
     ${topRight}
     <line x1="32" y1="58" x2="${W - 32}" y2="58" stroke="${t.border}" stroke-width="1"/>
     ${baseRects.join('')}
@@ -1118,7 +1224,7 @@ async function renderStreakCard(config, data, t) {
 
   const body = `
     ${cardFrame(W, H, t)}
-    ${sectionHeader('// CONTRIBUTIONS & STREAK', 36, 40, t, txt)}
+    ${sectionHeader('CONTRIBUTIONS & STREAK', 36, 40, t, txt)}
     ${data.isSample ? sampleBadge(W - 36, 35, t, txt) : ''}
     <line x1="36" y1="58" x2="${W - 36}" y2="58" stroke="${t.border}" stroke-width="1"/>
 
@@ -1189,7 +1295,7 @@ async function renderProjectsHeadingCard(config, t) {
   const sub = `${config.projects.length} featured repositories`;
   const body = `
     ${cardFrame(W, H, t)}
-    ${sectionHeader('// PROJECTS', 36, 40, t, txt)}
+    ${sectionHeader('PROJECTS', 36, 40, t, txt)}
     <text x="${stripX - 18}" y="39" text-anchor="end" font-size="13" font-weight="400" fill="${t.secondary}">${txt.reg(sub)}</text>
     ${strip}
   `;
@@ -1338,12 +1444,15 @@ async function renderProjectCard(project, index, maxDescLines, t) {
 // CARD 8: LINK BUTTONS (4 buttons, 300 x 84 each)
 // ============================================================================
 function linkSubtitle(link) {
+  if (link.handle) {
+    return String(link.handle);
+  }
   if (link.url.startsWith('mailto:')) {
     return link.url.replace(/^mailto:/, '').split('@')[0];
   }
   try {
     const u = new URL(link.url);
-    const seg = u.pathname.replace(/^\/+|\/+$/g, '').split('/').pop() || u.hostname;
+    const seg = (u.pathname.replace(/^\/+|\/+$/g, '').split('/').pop() || u.hostname).replace(/\.profile$/i, '');
     return seg.length > 18 ? seg.slice(0, 17) + '…' : seg;
   } catch {
     return link.name;
@@ -1547,6 +1656,12 @@ function buildReadme(config) {
     })
     .join(' ');
 
+  const aiToolsList = (config.aiTools || []).map((i) => (typeof i === 'string' ? i : i.name));
+  const aiSection =
+    aiToolsList.length > 0
+      ? `\n<p align="center">\n  ${pictureTag('ai-workflow', `AI Workflow: ${aiToolsList.join(', ')}`, '100%')}\n</p>\n`
+      : '';
+
   return `<!-- Generated by profile/render.mjs from profile/config.json. Edit profile/config.json instead. -->
 <p align="center">
   ${pictureTag('header', `${config.name} — ${config.role}, ${config.location}`, '100%')}
@@ -1559,7 +1674,7 @@ function buildReadme(config) {
 <p align="center">
   ${pictureTag('stack', `Tech stack: ${config.stack.join(', ')}`, '100%')}
 </p>
-
+${aiSection}
 <p align="center">
   ${pictureTag('stats', `GitHub statistics for ${config.username}`, '49%')} ${pictureTag('languages', `Top programming languages for ${config.username}`, '49%')}
 </p>
@@ -1627,6 +1742,9 @@ async function main() {
     await writeCard('header', mode, await renderHeaderCard(config, avatarGrid, t));
     await writeCard('about', mode, await renderAboutCard(config, t));
     await writeCard('stack', mode, await renderStackCard(config, t));
+    if (config.aiTools && config.aiTools.length > 0) {
+      await writeCard('ai-workflow', mode, await renderAiWorkflowCard(config, t));
+    }
     await writeCard('stats', mode, await renderStatsCard(config, data, t));
     await writeCard('languages', mode, await renderLanguagesCard(config, data, t));
     await writeCard('streak', mode, await renderStreakCard(config, data, t));
